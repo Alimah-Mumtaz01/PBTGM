@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Laporan</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background-color: #f5f5f5;
+      overflow: hidden;
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      width: 220px;
+      background-color: #0f9d58;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 10px;
+    }
+
+    .sidebar img {
+      width: 70px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    .sidebar h3 {
+      font-size: 15px;
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: white;
+      padding: 10px 15px;
+      width: 100%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .sidebar a i {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #0c7d47;
+    }
+
+    /* ===== Main Content ===== */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+    }
+
+    /* Header */
+    .topbar {
+      background-color: #17b46a;
+      color: white;
+      font-weight: bold;
+      padding: 15px 25px;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Konten utama */
+    .content {
+      padding: 25px 40px;
+      background-color: #f3f3f3;
+      height: 100%;
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      background-color: white;
+      border: 2px solid #0f9d58;
+      border-radius: 25px;
+      width: 350px;
+      padding: 8px 15px;
+    }
+
+    .search-container input {
+      border: none;
+      outline: none;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .search-container i {
+      color: gray;
+      margin-right: 10px;
+      font-size: 16px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    /* ===== Tabel ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    thead {
+      background-color: #0f9d58;
+      color: white;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      font-size: 14px;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    tbody tr:hover {
+      background-color: #e9f5ee;
+    }
+
+    .aksi-btn {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-edit {
+      background-color: #d9f542;
+      color: black;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-hapus {
+      background-color: #e53935;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .btn-hapus i {
+      font-size: 14px;
+    }
+
+    .btn-edit:hover {
+      background-color: #c4da3e;
+    }
+
+    .btn-hapus:hover {
+      background-color: #c62828;
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <img src="logo smk.png" alt="Logo Sekolah">
+    <h3>SMKN 1 CISARUA</h3>
+
+    <a href="data-siswa.html"><i class="fa-solid fa-user-graduate"></i> Data Siswa</a>
+    <a href="data-sp.html"><i class="fa-solid fa-file-lines"></i> Data SP</a>
+    <a href="tambah-siswa.html"><i class="fa-solid fa-user-plus"></i> Tambah Siswa</a>
+    <a href="laporan.html"><i class="fa-solid fa-clipboard-list"></i> Formulir Laporan</a>
+    <a href="daftar-laporan.html" class="active"><i class="fa-solid fa-database"></i> Data Laporan</a>
+    <a href="#"><i class="fa-solid fa-exclamation-triangle"></i> Perhatian Khusus</a>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main-content">
+    <div class="topbar">APLIKASI MANAJEMEN SISWA</div>
+
+    <div class="content">
+      <div class="search-container">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Cari...">
+      </div>
+
+      <h2>DAFTAR LAPORAN SISWA</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>NAMA SISWA</th>
+            <th>KELAS</th>
+            <th>TANGGAL</th>
+            <th>LAPORAN</th>
+            <th>AKSI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Baris data masih kosong -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

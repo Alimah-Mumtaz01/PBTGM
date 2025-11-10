@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tambah Siswa</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script defer src="renderer.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #e8e8e8;
+      height: 100vh;
+      display: flex;
+      flex-direction: row;
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      width: 220px;
+      background-color: #0f9d58;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 10px;
+    }
+
+    .sidebar img {
+      width: 70px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    .sidebar h3 {
+      font-size: 15px;
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: white;
+      padding: 10px 15px;
+      width: 100%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .sidebar a i {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #0c7d47;
+    }
+
+    /* ===== Main Content ===== */
+    .main-content {
+      flex: 1;
+      background-color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header atas */
+    .topbar {
+      background-color: #17b46a;
+      color: white;
+      font-weight: bold;
+      padding: 15px 25px;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Tombol Ekspor dan Impor */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      padding: 8px 18px;
+      font-weight: bold;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-hijau {
+      background-color: #64d18a;
+    }
+
+    .btn-hijau:hover {
+      background-color: #50b774;
+    }
+
+    .btn-biru {
+      background-color: #13b7b4;
+    }
+
+    .btn-biru:hover {
+      background-color: #0f9f9c;
+    }
+
+    /* ===== Form Section ===== */
+    .form-section {
+      padding: 30px 40px;
+    }
+
+    .form-section h1 {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    .form-card {
+      background-color: white;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 800px;
+      height: 330px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 15px;
+      flex: 1;
+    }
+
+    .form-group label {
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 5px;
+      color: #222;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 10px;
+      border: 1.5px solid #0f9d58;
+      border-radius: 5px;
+      outline: none;
+      font-size: 14px;
+      background-color: #fafafa;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #17b46a;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn-teal {
+      background-color: #13b7b4;
+      border: none;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+      float: right;
+    }
+
+    .btn-teal:hover {
+      background-color: #0fa19e;
+    }
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #0c7d47;
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <img src="logo smk.png" alt="Logo Sekolah">
+    <h3>SMKN 1 CISARUA</h3>
+
+    <a href="data-siswa.html"><i class="fa-solid fa-user-graduate"></i> Data Siswa</a>
+    <a href="data-sp.html"><i class="fa-solid fa-file-lines"></i> Data SP</a>
+    <a href="tambah-siswa.html" class="active"><i class="fa-solid fa-user-plus"></i> Tambah Siswa</a>
+    <a href="laporan.html"><i class="fa-solid fa-clipboard-list"></i> Formulir Laporan</a>
+    <a href="daftar-laporan.html"><i class="fa-solid fa-database"></i> Data Laporan</a>
+    <a href="#"><i class="fa-solid fa-exclamation-triangle"></i> Perhatian Khusus</a>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <span>APLIKASI MANAJEMEN SISWA</span>
+      <div class="toolbar">
+        <button class="btn btn-hijau">EKSPOR EXCEL</button>
+        <button class="btn btn-biru">IMPOR EXCEL</button>
+      </div>
+    </div>
+
+    <section class="form-section">
+      <h1>Tambah Siswa</h1>
+      <form id="formTambah" class="form-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nis">NIS</label>
+            <input id="nis" placeholder="Masukkan NIS" required>
+          </div>
+          <div class="form-group">
+            <label for="nisn">NISN</label>
+            <input id="nisn" placeholder="Masukkan NISN" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="nama">Nama Siswa</label>
+          <input id="nama" placeholder="Masukkan Nama Siswa" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kelas">Kelas</label>
+            <input id="kelas" placeholder="Pilih Kelas" required>
+          </div>
+          <div class="form-group">
+            <label for="jk">JK</label>
+            <select id="jk" required>
+              <option value="">Pilih Jenis Kelamin</option>
+              <option value="L">Laki-laki</option>
+              <option value="P">Perempuan</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-teal">KONFIRMASI</button>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

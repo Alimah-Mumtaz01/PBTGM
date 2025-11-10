@@ -1,0 +1,12 @@
+{
+  "name": "aplikasi-data-siswa",
+  "version": "1.0.0",
+  "description": "Aplikasi Manajemen Data Siswa menggunakan Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.2.4"
+  }
+}
